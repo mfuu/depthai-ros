@@ -20,6 +20,7 @@ struct ParamNames {
     static constexpr const char* ENABLE_LAZY_PUBLISHER = "i_enable_lazy_publisher";
     static constexpr const char* PUBLISH_TOPIC = "i_publish_topic";
     static constexpr const char* MAX_Q_SIZE = "i_max_q_size";
+    static constexpr const char* OUTPUT_TYPE = "i_output_type";
 
     static constexpr const char* ADD_EXPOSURE_OFFSET = "i_add_exposure_offset";
     static constexpr const char* EXPOSURE_OFFSET = "i_exposure_offset";

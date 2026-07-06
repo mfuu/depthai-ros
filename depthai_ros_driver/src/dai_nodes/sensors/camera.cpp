@@ -42,7 +42,13 @@ void Camera::setInOut(std::shared_ptr<dai::Pipeline> pipeline) {
     auto width = ph->getParam<int>(ParamNames::WIDTH);
     auto height = ph->getParam<int>(ParamNames::HEIGHT);
     auto fps = ph->getParam<float>(ParamNames::FPS);
+    std::string outputTypeStr = ph->getParam<std::string>(ParamNames::OUTPUT_TYPE);
     dai::ImgFrame::Type type = dai::ImgFrame::Type::NV12;
+    try {
+        type = utils::getValFromMap(outputTypeStr, sensor_helpers::outputTypeMap);
+    } catch(const std::out_of_range& e) {
+        RCLCPP_WARN(getLogger(), "Unknown output type: %s, falling back to default NV12.", outputTypeStr.c_str());
+    }
     if(ph->getParam<bool>(ParamNames::PUBLISH_TOPIC)) {
         if(ph->getParam<bool>("i_publish_full_resolution")) {
             defaultOut = camNode->requestFullResolutionOutput(type, fps, ph->getParam<bool>("i_use_max_resolution_possible"));

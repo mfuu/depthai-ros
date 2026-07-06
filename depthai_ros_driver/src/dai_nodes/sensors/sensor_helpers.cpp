@@ -62,6 +62,19 @@ const std::unordered_map<std::string, dai::CameraImageOrientation> cameraImageOr
     {"VERTICAL_FLIP", dai::CameraImageOrientation::VERTICAL_FLIP},
 };
 
+const std::unordered_map<std::string, dai::ImgFrame::Type> outputTypeMap = {
+    {"NV12", dai::ImgFrame::Type::NV12},
+    {"GRAY8", dai::ImgFrame::Type::GRAY8},
+    {"mono8", dai::ImgFrame::Type::GRAY8},
+    {"RGB888i", dai::ImgFrame::Type::RGB888i},
+    {"rgb8", dai::ImgFrame::Type::RGB888i},
+    {"BGR888i", dai::ImgFrame::Type::BGR888i},
+    {"bgr8", dai::ImgFrame::Type::BGR888i},
+    {"BGR", dai::ImgFrame::Type::BGR888i},
+    {"RAW8", dai::ImgFrame::Type::RAW8},
+    {"RAW16", dai::ImgFrame::Type::RAW16}
+};
+
 void basicCameraPub(const std::string& /*name*/,
                     const std::shared_ptr<dai::ADatatype>& data,
                     depthai_bridge::ImageConverter& converter,
